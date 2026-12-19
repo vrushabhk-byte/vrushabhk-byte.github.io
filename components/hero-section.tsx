@@ -8,8 +8,6 @@ export function HeroSection() {
       <div className="hero-network" aria-hidden="true" />
       <div className="hero-glow hero-glow-left" aria-hidden="true" />
       <div className="hero-glow hero-glow-right" aria-hidden="true" />
-      <div className="hero-orbit" aria-hidden="true"><span /></div>
-
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#3048d8] md:mb-12">
           <span className="h-px w-5 bg-[#3048d8]" /> Available for hire
