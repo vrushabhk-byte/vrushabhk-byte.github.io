@@ -5,13 +5,12 @@ import { ExperienceSection } from "@/components/experience-section"
 import { SkillsSection } from "@/components/skills-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
-import { NetworkCanvas, ReferenceEffects } from "@/components/reference-effects"
+import { NetworkCanvas } from "@/components/reference-effects"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
       <NetworkCanvas />
-      <ReferenceEffects />
       <Navbar />
       <HeroSection />
       <ProjectsSection />
