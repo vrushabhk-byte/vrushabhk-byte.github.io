@@ -21,7 +21,6 @@ export function ReferenceEffects() {
     const move = (event: MouseEvent) => {
       target = { x: event.clientX, y: event.clientY }
       setVisible(true)
-      setVisible(true)
       const element = event.target as HTMLElement
       setHovering(Boolean(element.closest("a, button, [data-cursor-hover]")))
     }
@@ -42,7 +41,6 @@ export function ReferenceEffects() {
       style={{ left: position.x, top: position.y, position: "fixed" }}
     >
       <span className="reference-cursor-dot" />
-      <span className="reference-cursor-label">View</span>
     </div>
   )
 }

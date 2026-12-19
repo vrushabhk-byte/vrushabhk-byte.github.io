@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, ChevronDown, Filter, Search, Send, Zap } from "lucide-react"
+import { ArrowRight, ChevronDown, Send } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -8,8 +8,6 @@ export function HeroSection() {
       <div className="hero-network" aria-hidden="true" />
       <div className="hero-glow hero-glow-left" aria-hidden="true" />
       <div className="hero-glow hero-glow-right" aria-hidden="true" />
-      <div className="hero-orbit" aria-hidden="true"><span /></div>
-
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#3048d8] md:mb-12">
           <span className="h-px w-5 bg-[#3048d8]" /> Available for hire
@@ -25,14 +23,7 @@ export function HeroSection() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <a href="#projects" className="reference-button reference-button-primary">View Projects <ArrowRight className="h-4 w-4" /></a>
-          <a href="#projects" className="reference-button reference-button-outline">Live Demos <Zap className="h-4 w-4 text-[#ffca05]" /></a>
           <a href="#contact" className="reference-button reference-button-soft"><Send className="h-4 w-4" /> Send a Message</a>
-        </div>
-
-        <div className="reference-tools" aria-hidden="true">
-          <Search className="h-5 w-5" />
-          <div className="reference-command">Navigate... try &apos;projects&apos;</div>
-          <div className="reference-filter"><Filter className="h-4 w-4" /></div>
         </div>
 
         <div className="mt-20 flex flex-wrap gap-x-12 gap-y-8 md:mt-24 md:gap-x-16">
