@@ -42,7 +42,6 @@ export function ReferenceEffects() {
       style={{ left: position.x, top: position.y, position: "fixed" }}
     >
       <span className="reference-cursor-dot" />
-      <span className="reference-cursor-label">View</span>
     </div>
   )
 }
