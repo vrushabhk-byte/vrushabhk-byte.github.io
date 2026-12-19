@@ -194,11 +194,8 @@
 .reference-button-outline { color:#3048d8; border:1px solid #3048d8; background:#fff; }
 .reference-button-soft { color:#50629b; border:1px solid #cbd5f1; background:#fff; }
 .reference-button-outline:hover, .reference-button-soft:hover { border-color:#3048d8; color:#3048d8; }
-.reference-tools { display:flex; align-items:center; justify-content:space-between; margin-top:45px; color:#3048d8; }
-.reference-command { width:305px; padding:17px 58px; overflow:hidden; white-space:nowrap; border:1px solid #b7c7ff; border-radius:10px; background:rgba(255,255,255,.95); box-shadow:0 0 22px rgba(48,72,216,.23); color:#7890c5; font:14px monospace; }
-.reference-filter { display:flex; align-items:center; justify-content:center; width:41px; height:41px; border:1px solid #9cb3ff; border-radius:10px; box-shadow:0 0 12px rgba(48,72,216,.17); }
 .reference-stat { font:42px Georgia, serif; color:#3048d8; }
-@media (max-width: 640px) { .reference-hero { min-height:760px; padding-top:125px; } .reference-title { font-size:4rem; } .reference-command { width:205px; padding:14px 20px; } }
+@media (max-width: 640px) { .reference-hero { min-height:760px; padding-top:125px; } .reference-title { font-size:4rem; } }
 
 .dark {
   --background: #ffffff;

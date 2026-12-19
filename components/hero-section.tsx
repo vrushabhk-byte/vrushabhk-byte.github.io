@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, ChevronDown, Filter, Search, Send } from "lucide-react"
+import { ArrowRight, ChevronDown, Send } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -24,12 +24,6 @@ export function HeroSection() {
         <div className="mt-10 flex flex-wrap gap-3">
           <a href="#projects" className="reference-button reference-button-primary">View Projects <ArrowRight className="h-4 w-4" /></a>
           <a href="#contact" className="reference-button reference-button-soft"><Send className="h-4 w-4" /> Send a Message</a>
-        </div>
-
-        <div className="reference-tools" aria-hidden="true">
-          <Search className="h-5 w-5" />
-          <div className="reference-command">Navigate... try &apos;projects&apos;</div>
-          <div className="reference-filter"><Filter className="h-4 w-4" /></div>
         </div>
 
         <div className="mt-20 flex flex-wrap gap-x-12 gap-y-8 md:mt-24 md:gap-x-16">
