@@ -11,20 +11,7 @@ export const metadata: Metadata = {
   description: 'DevOps Engineer with 4.5+ years in AWS infrastructure, Terraform, CI/CD automation, DevSecOps, Docker, and Kubernetes. Reduced deployment time by 66% and server setup by 63%.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
+    icon: '/icon.svg',
     apple: '/apple-icon.png',
   },
 }
