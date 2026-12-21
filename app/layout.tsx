@@ -8,7 +8,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'Vrushabh Kothari | DevOps Engineer',
-  description: 'DevOps Engineer specializing in cloud infrastructure, Kubernetes, and CI/CD pipelines. Building scalable, resilient systems on AWS.',
+  description: 'DevOps Engineer with 4.5+ years in AWS infrastructure, Terraform, CI/CD automation, DevSecOps, Docker, and Kubernetes. Reduced deployment time by 66% and server setup by 63%.',
   generator: 'v0.app',
   icons: {
     icon: [

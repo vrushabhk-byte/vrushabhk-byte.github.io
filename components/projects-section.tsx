@@ -1,46 +1,8 @@
-"use client"
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { ArrowUpRight, Github, Folder } from "lucide-react"
+import type { ProjectContent } from "@/lib/portfolio-content"
 
-const projects = [
-  {
-    title: "CI/CD Pipeline for Flask Application Using Jenkins and Docker",
-    description:
-      "Developed a complete CI/CD pipeline using Jenkins for a Python Flask application. Automated code integration, testing, containerization, and deployment to production environments.",
-    tech: ["Jenkins", "Docker", "GitHub", "Python", "Flask", "Shell Scripting"],
-    github: "https://github.com/vrushabhk-byte/CI-CD.git",
-    featured: true,
-  },
-  {
-    title: "Containerized Monolithic E-commerce API with Flask and Docker",
-    description:
-      "Built and containerized a production-ready Flask REST API for an e-commerce platform. Designed clean API routes for products, cart management, and health checks with Gunicorn.",
-    tech: ["Python", "Flask", "Docker", "Gunicorn", "Pytest"],
-    github: "https://github.com/vrushabhk-byte/Containerization-Flask.git",
-    featured: true,
-  },
-  {
-    title: "Automated ML API Deployment (Docker + CI/CD + Remote Server)",
-    description:
-      "Containerized a Python-based ML inference API with Docker and integrated GitHub Actions for automated CI/CD. Enabled GPU inference with NVIDIA CUDA drivers and automated remote deployment.",
-    tech: ["Docker", "Python", "FastAPI", "GitHub Actions", "Bash", "Pytest", "Git"],
-    github: "https://github.com/vrushabhk-byte/sklearn-model-deployment.git",
-    featured: true,
-  },
-  {
-    title: "Terraform Modules with Remote State Management (AWS IaC)",
-    description:
-      "Designed reusable Terraform modules for provisioning AWS infrastructure including VPC, EC2, and RDS. Implemented remote state management with S3 and DynamoDB for consistency and locking.",
-    tech: ["Terraform", "AWS", "HCL", "S3", "DynamoDB", "Git"],
-    github: "https://github.com/vrushabhk-byte/Terraform-Modules-Remote-State-Project.git",
-    featured: true,
-  },
-]
-
-export function ProjectsSection() {
-  const featured = projects.filter(p => p.featured);
+export function ProjectsSection({ projects }: { projects: ProjectContent[] }) {
+  const featured = projects.filter((project) => project.featured).sort((a, b) => a.order - b.order);
 
   return (
     <section id="projects" className="py-20 px-6 relative">
@@ -60,9 +22,9 @@ export function ProjectsSection() {
 
         {/* Featured Projects */}
         <div className="grid md:grid-cols-2 gap-6">
-          {featured.map((project, index) => (
+          {featured.map((project) => (
             <div
-              key={index}
+              key={project.slug}
               className="group glass rounded-2xl p-6 md:p-8 border-primary/20 hover:border-primary/50 transition-all duration-300 hover:bg-primary/5"
             >
               <div className="flex items-start justify-between mb-4">
@@ -71,7 +33,7 @@ export function ProjectsSection() {
                 </div>
                 <div className="flex items-center gap-3">
                   <a
-                    href={project.github}
+                    href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 hover:bg-primary/20 rounded-lg transition-colors"
@@ -80,7 +42,7 @@ export function ProjectsSection() {
                     <Github className="h-5 w-5 text-muted-foreground hover:text-primary" />
                   </a>
                   <a
-                    href={project.github}
+                    href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 hover:bg-primary/20 rounded-lg transition-colors"

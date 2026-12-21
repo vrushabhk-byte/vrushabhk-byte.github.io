@@ -85,25 +85,6 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="mt-16 grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="glass rounded-xl p-6 text-center border-primary/20">
-            <div className="text-3xl font-bold text-primary mb-2">4+</div>
-            <p className="text-sm text-muted-foreground">Years Experience</p>
-          </div>
-          <div className="glass rounded-xl p-6 text-center border-primary/20">
-            <div className="text-3xl font-bold text-primary mb-2">10+</div>
-            <p className="text-sm text-muted-foreground">Projects Delivered</p>
-          </div>
-          <div className="glass rounded-xl p-6 text-center border-primary/20">
-            <div className="text-3xl font-bold text-primary mb-2">50+</div>
-            <p className="text-sm text-muted-foreground">Technologies</p>
-          </div>
-          <div className="glass rounded-xl p-6 text-center border-primary/20">
-            <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-            <p className="text-sm text-muted-foreground">Uptime Focused</p>
-          </div>
-        </div>
       </div>
     </section>
   )
