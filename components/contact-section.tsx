@@ -52,12 +52,15 @@ export function ContactSection() {
                 Send an Email
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="glass hover:glass-dark" asChild>
-              <a href="https://www.linkedin.com/in/vrushabh-kothari-a33119235/" target="_blank" rel="noopener noreferrer">
-                <Linkedin className="mr-2 h-5 w-5" />
-                Message on LinkedIn
-              </a>
-            </Button>
+            <a
+              href="https://www.linkedin.com/in/vrushabh-kothari-a33119235/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-primary/30 bg-white px-6 text-sm font-medium text-primary shadow-xs transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              <Linkedin className="h-5 w-5" aria-hidden="true" />
+              Message on LinkedIn
+            </a>
           </div>
 
           <div className="border-t border-border/50 pt-12">
