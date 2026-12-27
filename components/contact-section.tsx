@@ -46,7 +46,7 @@ export function ContactSection() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="mailto:rushabhkothari414@gmail.com"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-ink-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-ink-accent/90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Send an email

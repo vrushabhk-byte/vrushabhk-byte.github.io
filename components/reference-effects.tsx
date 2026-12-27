@@ -53,7 +53,7 @@ function readPrimaryRgb() {
     const b = parseInt(hex.slice(4, 6), 16)
     return `${r},${g},${b}`
   }
-  return "14,107,87"
+  return "23,53,107"
 }
 
 export function NetworkCanvas() {
