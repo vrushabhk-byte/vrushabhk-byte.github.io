@@ -1,77 +1,89 @@
-import { ArrowUpRight, Github, Folder } from "lucide-react"
+import { ArrowRight, Folder, Github } from "lucide-react"
 import type { ProjectContent } from "@/lib/portfolio-content"
+import { SectionHeading } from "@/components/section-heading"
 
 export function ProjectsSection({ projects }: { projects: ProjectContent[] }) {
-  const featured = projects.filter((project) => project.featured).sort((a, b) => a.order - b.order);
+  const featured = projects
+    .filter((project) => project.featured)
+    .sort((a, b) => a.order - b.order)
 
   return (
-    <section id="projects" className="py-20 px-6 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent -z-10" />
-      
-      <div className="container mx-auto max-w-5xl">
-        <div className="mb-16">
-          <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full backdrop-blur-sm mb-6">
-            <Folder className="h-4 w-4 text-primary" />
-            <span className="text-sm text-primary font-medium">Featured Work</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Projects & Experiences</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            Building cloud-native solutions and infrastructure that powers modern applications
-          </p>
-        </div>
+    <section id="projects" className="border-t border-border px-6 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          label="Selected work"
+          title="Projects & experiences"
+          description="Cloud-native infrastructure, automation, and security pipelines built for production."
+        />
 
-        {/* Featured Projects */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-5 md:grid-cols-2">
           {featured.map((project) => (
-            <div
+            <article
               key={project.slug}
-              className="group glass rounded-2xl p-6 md:p-8 border-primary/20 hover:border-primary/50 transition-all duration-300 hover:bg-primary/5"
+              className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-200 hover:border-primary/40 hover:shadow-[0_12px_32px_-16px_rgba(13,21,38,0.16)] md:p-7"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 bg-primary/20 rounded-lg group-hover:bg-primary/30 transition-colors">
-                  <Folder className="h-6 w-6 text-primary" />
-                </div>
-                <div className="flex items-center gap-3">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 hover:bg-primary/20 rounded-lg transition-colors"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <Github className="h-5 w-5 text-muted-foreground hover:text-primary" />
-                  </a>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 hover:bg-primary/20 rounded-lg transition-colors"
-                    aria-label={`Open ${project.title}`}
-                  >
-                    <ArrowUpRight className="h-5 w-5 text-muted-foreground hover:text-primary" />
-                  </a>
-                </div>
+              <div className="mb-5 flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                  <Folder className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+                  aria-label={`View ${project.title} on GitHub`}
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
-              
-              <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+
+              <h3 className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
                 {project.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
-              
-              <div className="flex flex-wrap gap-2">
+
+              <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">
                 {project.tech.map((tech) => (
-                  <div
+                  <li
                     key={tech}
-                    className="px-2.5 py-1 text-xs font-medium bg-primary/10 text-primary border border-primary/30 rounded-full hover:bg-primary/20 transition-colors"
+                    className="rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground"
                   >
                     {tech}
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </article>
           ))}
+
+          {featured.length % 2 === 1 && (
+            <a
+              href="https://github.com/vrushabhk-byte"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-dashed border-border px-6 py-5 transition-colors hover:border-primary/50 hover:bg-card md:col-span-2"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors group-hover:text-primary">
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-foreground">More on GitHub</span>
+                  <span className="block text-sm text-muted-foreground">
+                    More infrastructure and automation projects in detail.
+                  </span>
+                </span>
+              </span>
+              <span className="hidden shrink-0 items-center gap-1.5 text-sm font-medium text-primary sm:inline-flex">
+                Browse repositories
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+          )}
         </div>
       </div>
     </section>

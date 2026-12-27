@@ -1,7 +1,4 @@
-"use client"
-
-import { Button } from "@/components/ui/button"
-import { Mail, Github, Linkedin, ArrowUpRight, Send } from "lucide-react"
+import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react"
 
 const contactLinks = [
   {
@@ -26,68 +23,75 @@ const contactLinks = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-20 px-6 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-accent/10 -z-10" />
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-ink px-6 py-20 text-ink-foreground md:px-10 md:py-28"
+    >
+      <div className="contact-grid" aria-hidden="true" />
 
-      <div className="container mx-auto max-w-3xl">
-        <div className="glass rounded-3xl p-10 md:p-16 border-primary/20 text-center">
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full backdrop-blur-sm mb-6">
-              <Send className="h-4 w-4 text-primary" />
-              <span className="text-sm text-primary font-medium">Get In Touch</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Let&apos;s work together
-            </h2>
-            <p className="text-muted-foreground leading-relaxed text-lg max-w-2xl mx-auto">
-              Have a project in mind or want to discuss DevOps solutions? I&apos;m always excited to collaborate
-              on cloud infrastructure, automation, and innovative deployment strategies. Let&apos;s connect!
+      <div className="relative mx-auto max-w-6xl">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+          <div>
+            <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ink-accent">
+              <span className="h-px w-6 bg-ink-accent/60" aria-hidden="true" />
+              Get in touch
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button size="lg" className="group bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/50 transition-all" asChild>
-              <a href="mailto:rushabhkothari414@gmail.com">
-                <Mail className="mr-2 h-5 w-5" />
-                Send an Email
+            <h2 className="mt-5 max-w-xl text-3xl font-semibold tracking-[-0.03em] text-ink-foreground text-balance md:text-5xl">
+              Let&apos;s build reliable infrastructure together
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+              Have a project in mind or want to discuss DevOps solutions? I&apos;m always open to
+              collaborating on cloud infrastructure, automation, and deployment strategy.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="mailto:rushabhkothari414@gmail.com"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-ink-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-ink-accent/90"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Send an email
               </a>
-            </Button>
-            <a
-              href="https://www.linkedin.com/in/vrushabh-kothari-a33119235/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-primary/30 bg-white px-6 text-sm font-medium text-primary shadow-xs transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-            >
-              <Linkedin className="h-5 w-5" aria-hidden="true" />
-              Message on LinkedIn
-            </a>
+              <a
+                href="https://www.linkedin.com/in/vrushabh-kothari-a33119235/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-ink-border px-5 text-sm font-semibold text-ink-foreground transition-colors hover:border-ink-accent/50 hover:bg-white/5"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                Message on LinkedIn
+              </a>
+            </div>
           </div>
 
-          <div className="border-t border-border/50 pt-12">
-            <p className="text-sm font-semibold text-foreground mb-6">Connect via any channel</p>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {contactLinks.map((link) => (
+          <ul className="divide-y divide-ink-border overflow-hidden rounded-xl border border-ink-border bg-white/[0.03]">
+            {contactLinks.map((link) => (
+              <li key={link.name}>
                 <a
-                  key={link.name}
                   href={link.href}
                   target={link.name !== "Email" ? "_blank" : undefined}
                   rel={link.name !== "Email" ? "noopener noreferrer" : undefined}
-                  className="group glass rounded-xl p-5 border-primary/20 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.04]"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-primary/20 rounded-lg group-hover:bg-primary/30 transition-colors">
-                      <link.icon className="h-5 w-5 text-primary" />
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <p className="font-semibold text-foreground mb-1 text-sm">{link.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">{link.value}</p>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-border bg-ink text-ink-muted transition-colors group-hover:text-ink-accent">
+                    <link.icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                      {link.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm text-ink-foreground">
+                      {link.value}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink-accent"
+                    aria-hidden="true"
+                  />
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
-
       </div>
     </section>
   )
