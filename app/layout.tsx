@@ -1,10 +1,18 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './site-theme.css'
 
-const _geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const _plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-sans",
+});
+const _plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
+});
 
 export const metadata: Metadata = {
   title: 'Vrushabh Kothari | DevOps Engineer',
@@ -22,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${_geistSans.variable} ${_geistMono.variable} scroll-smooth`}>
+    <html lang="en" className={`${_plexSans.variable} ${_plexMono.variable} scroll-smooth bg-background`}>
       <body className="font-sans antialiased">
         {children}
         <Analytics />

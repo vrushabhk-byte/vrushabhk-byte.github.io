@@ -45,8 +45,20 @@ export function ReferenceEffects() {
   )
 }
 
+function readPrimaryRgb() {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim().replace("#", "")
+  if (hex.length === 6) {
+    const r = parseInt(hex.slice(0, 2), 16)
+    const g = parseInt(hex.slice(2, 4), 16)
+    const b = parseInt(hex.slice(4, 6), 16)
+    return `${r},${g},${b}`
+  }
+  return "14,107,87"
+}
+
 export function NetworkCanvas() {
   useEffect(() => {
+    const rgb = readPrimaryRgb()
     const canvas = document.querySelector<HTMLCanvasElement>("[data-network-canvas]")
     if (!canvas) return
     const context = canvas.getContext("2d")
@@ -74,14 +86,14 @@ export function NetworkCanvas() {
         point.y += point.dy
         if (point.x < 0 || point.x > window.innerWidth) point.dx *= -1
         if (point.y < 0 || point.y > window.innerHeight) point.dy *= -1
-        context.fillStyle = "rgba(48,72,216,.28)"
+        context.fillStyle = `rgba(${rgb},.24)`
         context.beginPath()
         context.arc(point.x, point.y, index % 4 === 0 ? 2 : 1.3, 0, Math.PI * 2)
         context.fill()
         points.slice(index + 1).forEach((other) => {
           const distance = Math.hypot(point.x - other.x, point.y - other.y)
           if (distance < 155) {
-            context.strokeStyle = `rgba(48,72,216,${0.07 * (1 - distance / 155)})`
+            context.strokeStyle = `rgba(${rgb},${0.07 * (1 - distance / 155)})`
             context.lineWidth = 1
             context.beginPath()
             context.moveTo(point.x, point.y)

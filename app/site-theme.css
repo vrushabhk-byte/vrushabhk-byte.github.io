@@ -4,49 +4,49 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f5f7fa;
-  --foreground: #0d1526;
+  --background: #f3f6f3;
+  --foreground: #0f1a16;
   --card: #ffffff;
-  --card-foreground: #0d1526;
+  --card-foreground: #0f1a16;
   --popover: #ffffff;
-  --popover-foreground: #0d1526;
-  --primary: #3048d8;
+  --popover-foreground: #0f1a16;
+  --primary: #0e6b57;
   --primary-foreground: #ffffff;
-  --secondary: #e9edf6;
-  --secondary-foreground: #1c2942;
-  --muted: #edf0f6;
-  --muted-foreground: #5a677f;
-  --accent: #e8edfe;
-  --accent-foreground: #2237b4;
-  --destructive: #c2372b;
+  --secondary: #e6ede9;
+  --secondary-foreground: #14261f;
+  --muted: #eaf0ec;
+  --muted-foreground: #52645c;
+  --accent: #dcece4;
+  --accent-foreground: #0b4f40;
+  --destructive: #c0392b;
   --destructive-foreground: #ffffff;
-  --border: #e0e6ef;
-  --input: #d8dfeb;
-  --ring: #3048d8;
-  --chart-1: #3048d8;
-  --chart-2: #5a677f;
-  --chart-3: #8fa2ff;
-  --chart-4: #2439b8;
-  --chart-5: #0b1324;
+  --border: #dbe3de;
+  --input: #d2dcd6;
+  --ring: #0e6b57;
+  --chart-1: #0e6b57;
+  --chart-2: #52645c;
+  --chart-3: #6fd3b4;
+  --chart-4: #0b4f40;
+  --chart-5: #0b1512;
   --radius: 0.625rem;
-  --ink: #0b1324;
-  --ink-foreground: #f4f6fb;
-  --ink-muted: #98a7c2;
-  --ink-border: #1d2942;
-  --ink-accent: #8fa2ff;
+  --ink: #0b1512;
+  --ink-foreground: #f1f7f3;
+  --ink-muted: #9db0a7;
+  --ink-border: #1e2d27;
+  --ink-accent: #6fd3b4;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0d1526;
-  --sidebar-primary: #3048d8;
+  --sidebar-foreground: #0f1a16;
+  --sidebar-primary: #0e6b57;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9edf6;
-  --sidebar-accent-foreground: #1c2942;
-  --sidebar-border: #e0e6ef;
-  --sidebar-ring: #3048d8;
+  --sidebar-accent: #e6ede9;
+  --sidebar-accent-foreground: #14261f;
+  --sidebar-border: #dbe3de;
+  --sidebar-ring: #0e6b57;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -127,8 +127,8 @@ footer {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(48, 72, 216, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48, 72, 216, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--primary) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--primary) 9%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, black 30%, transparent 80%);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, black 30%, transparent 80%);
@@ -139,8 +139,8 @@ footer {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--ink-accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink-accent) 7%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
   mask-image: linear-gradient(to bottom, black, transparent 85%);
@@ -162,7 +162,7 @@ footer {
   width: 34px;
   height: 34px;
   pointer-events: none;
-  border: 1px solid rgba(48, 72, 216, 0.6);
+  border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   opacity: 0;
@@ -177,7 +177,7 @@ footer {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(48, 72, 216, 0.16);
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
   border-radius: 50%;
 }
 .reference-cursor-dot {
@@ -196,12 +196,12 @@ footer {
 .reference-cursor.is-hovering {
   width: 40px;
   height: 40px;
-  border-color: rgba(48, 72, 216, 0.9);
-  background: rgba(48, 72, 216, 0.06);
+  border-color: color-mix(in srgb, var(--primary) 90%, transparent);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
 }
 .reference-cursor.is-hovering::before {
   inset: 5px;
-  border-color: rgba(48, 72, 216, 0.24);
+  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
 }
 .reference-cursor.is-hovering .reference-cursor-dot {
   opacity: 0;
